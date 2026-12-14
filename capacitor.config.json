@@ -1,0 +1,9 @@
+{
+  "appId": "com.giovani.diariobernardo",
+  "appName": "Diário do Bernardo",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f3faf5" },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#2e7d5b" }
+  }
+}
