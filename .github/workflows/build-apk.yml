@@ -1,0 +1,58 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências e montar o app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Criar projeto Android
+        run: |
+          npx cap add android
+          cp -r recursos/res/* android/app/src/main/res/
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n\n    <application#' android/app/src/main/AndroidManifest.xml
+          npx cap sync android
+
+      - name: Compilar APK
+        run: |
+          mkdir -p ~/.android
+          cp recursos/debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../DiarioDoBernardo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DiarioDoBernardo-apk
+          path: DiarioDoBernardo.apk
+
+      - name: Publicar em Releases (link direto para baixar no celular)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: Diário do Bernardo v1.${{ github.run_number }}
+          files: DiarioDoBernardo.apk
