@@ -116,6 +116,20 @@ code.cod{display:block;word-break:break-all;background:#f1f8f4;border-radius:10p
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stats .big{font-size:20px}
 .lista-marcas .item{padding:6px 4px}
+.alerta{background:#fdecea;border:1px solid #f5c2bd;color:#b71c1c;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.est-lin{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #eef5f0}
+.est-lin:last-child{border-bottom:none}
+.est-lin span:first-child{flex:1;font-weight:600}
+.est-lin b{color:var(--verde-esc);font-size:17px}
+.est-lin.baixo b{color:var(--perigo)}
+.est-big{text-align:center;padding:4px 0}
+.est-big .big{font-size:44px;line-height:1.1}
+.big2{font-size:17px;font-weight:700;color:var(--verde-esc)}
+.barra{height:10px;background:var(--verde-claro);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--verde-med));border-radius:6px}
+.link{border:none;background:none;color:var(--verde);font-size:14px;font-weight:600;padding:12px 0 0;text-align:left;width:100%}
+nav button{font-size:10.5px}
+#fModo button{font-size:13px;padding:10px 4px}
 </style>
 </head>
 <body>
@@ -130,6 +144,7 @@ code.cod{display:block;word-break:break-all;background:#f1f8f4;border-radius:10p
   <section class="tela" id="t-hist"></section>
   <section class="tela" id="t-cal"></section>
   <section class="tela" id="t-graf"></section>
+  <section class="tela" id="t-est"></section>
   <section class="tela" id="t-aj"></section>
 </main>
 <nav>
@@ -137,6 +152,7 @@ code.cod{display:block;word-break:break-all;background:#f1f8f4;border-radius:10p
   <button data-t="hist"><span>📋</span>Histórico</button>
   <button data-t="cal"><span>📅</span>Calendário</button>
   <button data-t="graf"><span>📊</span>Gráficos</button>
+  <button data-t="est"><span>📦</span>Estoque</button>
   <button data-t="aj"><span>⚙️</span>Ajustes</button>
 </nav>
 <div class="veu" id="veu"></div>

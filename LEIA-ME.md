@@ -40,3 +40,33 @@ gráficos, lembretes e sincronização entre 2 celulares.
 Os lembretes são reagendados nos 2 celulares sempre que alguém registra algo
 (com o app aberto ou em segundo plano recente). Ex.: a Dani registra a mamada,
 seu celular recalcula a próxima ao sincronizar.
+
+---
+
+# Versão 1.1 — Estoque de fórmula e fraldas
+
+## Como atualizar
+1. No GitHub, na página inicial do repositório: **Add file > Upload files**.
+2. Arraste as pastas **src** e **www** e o arquivo **LEIA-ME.md** do zip da atualização
+   (substituem `src/app.js` e `www/index.html`). Clique **Commit changes**.
+3. Espere o Actions ficar verde e baixe o APK novo em **Releases**.
+4. Instale **por cima** nos 2 celulares (no mesmo dia). Não desinstale: a chave de
+   assinatura é a mesma, então os registros e a sincronização continuam.
+   Não precisa mexer no Firebase.
+
+## Novidades
+- **Mamada:** Só peito (não desconta fórmula), Só fórmula (desconta os ml) ou
+  Peito + fórmula (desconta só os ml de fórmula). 1 scoop a cada 30 ml.
+- **Aba 📦 Estoque:**
+  - Fórmula: cadastre a lata (peso e gramas por scoop do rótulo). Mostra scoops,
+    gramas e para quantos dias dá.
+  - Mamadeira preparada e descartada: desconta do estoque, mas não conta como mamada.
+  - Fraldas: cadastre o pacote (marca, tamanho e quantidade). Cada troca desconta
+    1 da marca usada. Mostra quantas restam e para quantos dias.
+  - Ajuste manual: informe quanto tem de verdade e o app segue a partir dali.
+  - Aviso de estoque baixo (padrão 3 dias, ajustável na própria aba).
+- O estoque é calculado a partir dos registros: os 2 celulares mostram o mesmo número,
+  nada é descontado em dobro, e editar ou apagar um registro corrige o estoque.
+- Só desconta o que for registrado **depois** do cadastro da lata ou do pacote.
+- Sincronização mais econômica: o app baixa só o que mudou (fica longe do limite grátis).
+- Restaurar backup agora abre uma tela com botão Restaurar (sem o problema do OK escondido).
